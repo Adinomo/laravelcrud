@@ -13,4 +13,6 @@ Route::get('/about', function () {
 });
 
 Route::get('/halo',[HaloController::class,'index']);
-Route::get('/buku',[BukuController::class,'index']);
+
+Route::get('/buku',[BukuController::class,'index'])->name('buku.index');
+Route::post('/buku',[BukuController::class,'store'])->name('buku.store');

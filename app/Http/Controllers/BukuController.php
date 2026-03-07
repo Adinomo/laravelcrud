@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Buku;
 use Illuminate\Http\Request;
 
 class BukuController extends Controller
@@ -11,23 +12,27 @@ class BukuController extends Controller
      */
     public function index()
     {
-        return view ('buku.index');
+        $buku = Buku::all();
+        return view ('buku.index',compact('buku'));
     }
 
     /**
      * Show the form for creating a new resource.
      */
-    public function create()
-    {
-        //
-    }
+
 
     /**
      * Store a newly created resource in storage.
      */
     public function store(Request $request)
     {
-        //
+        $validated = $request->validate([
+            'judul' => 'required|string|min:3',
+            'pengarang' => 'required|string|min:3',
+            'tahun_terbit' => 'required',
+        ]);
+        Buku::create($validated);
+        return redirect()->route('buku.index')->with('success','Buku berhasil ditambahkan');
     }
 
     /**
